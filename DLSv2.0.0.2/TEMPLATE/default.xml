@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DLSv2 VEHICLE CONFIGURATION FILE -->
+<Model vehicles="police">
+	<Audio>
+		<AudioModes>
+			<AudioMode name="Siren_Horn" yield="false">
+				<Sound>sirens_airhorn</Sound>
+			</AudioMode>
+			<AudioMode name="Siren1">
+				<Requirements>
+					<Driver has_driver="true" />
+				</Requirements>
+				<Sound>sirens_slow_dir</Sound>
+			</AudioMode>
+			<AudioMode name="Siren2">
+				<Requirements>
+					<Driver has_driver="true" />
+				</Requirements>
+				<Sound>fast_9mvv0vf</Sound>
+			</AudioMode>
+			<AudioMode name="Siren3">
+				<Requirements>
+					<Driver has_driver="true" />
+				</Requirements>
+				<Sound>siren_police_warning_dir</Sound>
+			</AudioMode>
+		</AudioModes>
+		<AudioControlGroups>
+			<AudioControlGroup name="Siren" cycle="CYCLE_SIREN" rev_cycle="REVERSE_CYCLE_SIREN" toggle="TOGGLE_SIREN" exclusive="true">
+				<AudioModes>
+					<AudioMode toggle="AUDIO_SIREN1" hold="AUDIO_SIREN1_MANUAL">Siren1</AudioMode>
+					<AudioMode toggle="AUDIO_SIREN2">Siren2</AudioMode>
+					<AudioMode toggle="AUDIO_SIREN3">Siren3</AudioMode>
+				</AudioModes>
+			</AudioControlGroup>
+			<AudioControlGroup name="Horn" exclusive="true">
+				<AudioModes>
+					<AudioMode hold="AUDIO_HORN">Siren_Horn</AudioMode>
+					<AudioMode>Siren1,Siren2,Siren3</AudioMode>
+				</AudioModes>
+			</AudioControlGroup>
+		</AudioControlGroups>
+	</Audio>
+	<Modes>
+		<Mode name="Stage 1">
+			<Yield enabled="false"/>
+			<Sequences>
+				<Item id="11" sequence="10101010101010101010101010101010"/>
+				<Item id="12" sequence="01010101010101010101010101010101"/>
+				<Item id="13" sequence="01010101010101010101010101010101"/>
+				<Item id="14" sequence="10101010101010101010101010101010"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Stage 2">
+			<Yield enabled="false"/>
+			<Sequences>
+				<Item id="2" sequence="10101010101010101010101010101010"/> <!-- Red Top -->
+				<Item id="5" sequence="01010101010101010101010101010101"/> <!-- Blue Top -->
+				<Item id="9" sequence="01010101010101010101010101010101"/> <!-- Red Bottom -->
+				<Item id="10" sequence="10101010101010101010101010101010"/> <!-- Blue Bottom -->
+				
+				<Item id="11" sequence="10101010101010101010101010101010"/>
+				<Item id="12" sequence="01010101010101010101010101010101"/>
+				<Item id="13" sequence="01010101010101010101010101010101"/>
+				<Item id="14" sequence="10101010101010101010101010101010"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Stage 3" apply_default_siren_settings="true">
+			<Yield enabled="true"/>			
+			<Sequences>
+				<Item id="leftHeadLight" sequence="11001100110011001100110011001100"/>
+				<Item id="rightHeadLight" sequence="00110011001100110011001100110011"/>				
+				<Item id="leftTailLight" sequence="00110011001100110011001100110011"/>
+				<Item id="rightTailLight" sequence="11001100110011001100110011001100"/>
+			</Sequences>
+		</Mode>
+		<Mode name="TA Left">
+			<Sequences>
+				<Item id="11" sequence="00000011000000001100000000110000"/>
+				<Item id="12" sequence="00001100000000110000000011000000"/>
+				<Item id="13" sequence="00110000000011000000001100000000"/>
+				<Item id="14" sequence="11000000001100000000110000001100"/>
+			</Sequences>
+		</Mode>
+		<Mode name="TA Diverge">
+			<Sequences>
+				<Item id="11" sequence="00110000110000110000110000110000"/>
+				<Item id="12" sequence="11000011000011000011000011000000"/>
+				<Item id="13" sequence="11000011000011000011000011000000"/>
+				<Item id="14" sequence="00110000110000110000110000110000"/>
+			</Sequences>
+		</Mode>
+		<Mode name="TA Right">
+			<Sequences>
+				<Item id="11" sequence="11000000001100000000110000000000"/>
+				<Item id="12" sequence="00110000000011000000001100000000"/>
+				<Item id="13" sequence="00001100000000110000000011000000"/>
+				<Item id="14" sequence="00000011000000001100000000110000"/>
+			</Sequences>
+		</Mode>
+		<Mode name="TA Warn">
+			<Sequences>
+				<Item id="11" sequence="11110000111100001111000011110000"/>
+				<Item id="12" sequence="00001111000011110000111100001111"/>
+				<Item id="13" sequence="00001111000011110000111100001111"/>
+				<Item id="14" sequence="11110000111100001111000011110000"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Stage 3 Yelp">
+			<Triggers>
+				<AudioMode name="Siren3" active="true" />
+			</Triggers>
+			<Requirements>
+				<LightMode name="Stage 3" active="true" />
+			</Requirements>
+			<Sequences>
+				<Item id="leftHeadLight,rightHeadLight,1,6" sequence="10101010101010101010101010101010"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Left Door Kill">
+			<Triggers>
+				<Doors door="FrontLeft" state="Open" />
+				<Doors door="RearLeft" state="Open" />
+			</Triggers>
+			<Requirements>
+				<Any>
+					<LightMode name="Stage 1" active="true" />
+					<LightMode name="Stage 2" active="true" />
+					<LightMode name="Stage 3" active="true" />
+				</Any>
+			</Requirements>
+			<Sequences>
+				<Item id="1" sequence="00000000000000000000000000000000"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Right Door Kill">
+			<Triggers>
+				<Doors door="FrontRight" state="Open" />
+				<Doors door="RearRight" state="Open" />
+			</Triggers>
+			<Requirements>
+				<Any>
+					<LightMode name="Stage 1" active="true" />
+					<LightMode name="Stage 2" active="true" />
+					<LightMode name="Stage 3" active="true" />
+				</Any>
+			</Requirements>
+			<Sequences>
+				<Item id="6" sequence="00000000000000000000000000000000"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Left Indicator">
+			<Triggers>
+				<LightEmissive id="indicator_lf" status="true" />
+				<LightEmissive id="indicator_lr" status="true" />
+			</Triggers>
+			<Requirements>
+				<LightMode name="Stage 3" active="false" />
+			</Requirements>
+			<Sequences>
+				<Item id="1" sequence="11111111111111111111111111111111"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Right Indicator">
+			<Triggers>
+				<LightEmissive id="indicator_rf" status="true" />
+				<LightEmissive id="indicator_rr" status="true" />
+			</Triggers>
+			<Requirements>
+				<LightMode name="Stage 3" active="false" />
+			</Requirements>
+			<Sequences>
+				<Item id="6" sequence="11111111111111111111111111111111"/>
+			</Sequences>
+		</Mode>
+		<Mode name="Brakes">
+			<Triggers>
+				<Braking status="true" />
+			</Triggers>
+			<Sequences>
+				<Item id="11,12,13,14" sequence="11111111111111111111111111111111"/>
+			</Sequences>
+		</Mode>
+		<Mode name="LA">
+			<Sequences>
+				<Item id="1" sequence="11111111111111111111111111111111"/>
+			</Sequences>
+		</Mode>
+		<Mode name="RA">
+			<Sequences>
+				<Item id="6" sequence="11111111111111111111111111111111"/>
+			</Sequences>
+		</Mode>
+	</Modes>
+	<ControlGroups>
+		<ControlGroup name="Stages" cycle="CYCLE_STAGES" rev_cycle="REVERSE_CYCLE_STAGES" toggle="TOGGLE_STAGES">
+			<Modes>
+				<Mode>Stage 1</Mode>
+				<Mode>Stage 2, TA Diverge</Mode>
+				<Mode toggle="TOGGLE_STAGE3">Stage 3</Mode>
+			</Modes>
+		</ControlGroup>
+		<ControlGroup name="TA" cycle="CYCLE_TA" rev_cycle="REVERSE_CYCLE_TA" exclusive="true">
+			<Modes>
+				<Mode>TA Left</Mode>
+				<Mode>TA Diverge</Mode>
+				<Mode>TA Right</Mode>
+				<Mode>TA Warn</Mode>
+			</Modes>
+		</ControlGroup>
+		<ControlGroup name="Alley" exclusive="false">
+			<Modes>
+				<Mode toggle="TOGGLE_LA">LA</Mode>
+				<Mode toggle="TOGGLE_RA">RA</Mode>
+			</Modes>
+		</ControlGroup>
+	</ControlGroups>
+</Model>

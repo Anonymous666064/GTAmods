@@ -1,0 +1,30 @@
+﻿POLICE EQUIPMENT PROPS — MANUAL INSTALL
+
+Use this if OpenIV Package Installer fails. Close GTA V first.
+
+1. In File Explorer, copy the supplied ii_police_equipment folder into:
+   G:\steam\steamapps\common\Grand Theft Auto V\mods\update\x64\dlcpacks\
+
+   The result must be:
+   ...\mods\update\x64\dlcpacks\ii_police_equipment\dlc.rpf
+
+2. Open OpenIV in GTA V Windows mode and turn Edit mode on.
+   Open mods\update\update.rpf\common\data\dlclist.xml.
+   Keep all existing entries. Add this line immediately before </Paths>:
+
+   <Item>dlcpacks:/ii_police_equipment/</Item>
+
+   Save it. If this entry already exists, keep exactly one copy.
+   Do not replace your complete dlclist.xml with a different one.
+
+3. Copy Plugins from the complete ImmersiveInventory package into GTA V.
+   Keep your existing Inventory.xml and EvidencePhotos folder.
+   Start GTA V again and go on LSPDFR duty.
+
+The DLC now contains only the OFFICIAL vest plate. Replacing dlc.rpf removes
+our retired shield, testing devices and police bag. Duffel and camera use stock
+GTA models. Keep this DLC installed for the armor plate.
+
+To remove this DLC later, remove ONLY the matching line above from your
+mods dlclist.xml and the ii_police_equipment folder. Inventory data is separate.
+

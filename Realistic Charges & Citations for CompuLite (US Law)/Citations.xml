@@ -1,0 +1,172 @@
+<!--
+    ============================================================
+      CompuLite — CITATIONS (Infractions / Tickets)
+      US-style Roleplay set. Fine-only, no jail time.
+      Names kept SHORT to avoid breaking the CompuLite UI.
+
+      Acceptable attributes for each "Citation" tag:
+        - "name"        citation title (KEEP SHORT)
+        - "fine"        fine amount (dollars)
+        - "arrestable"  true/false (optional; flags citations that
+                        can escalate to a custodial arrest)
+    ============================================================
+-->
+
+<CompuLiteCitations>
+
+	<!-- ===================== SPEEDING ===================== -->
+	<CitationGroup name="Speeding">
+		<Citation name="Speeding 1-15 Over" fine="215"/>
+		<Citation name="Speeding 16-25 Over" fine="360"/>
+		<Citation name="Speeding 26+ Over" fine="480"/>
+		<Citation name="Speeding 100+ (Excessive)" fine="1000" arrestable="true"/>
+		<Citation name="School Zone Speeding" fine="600"/>
+		<Citation name="Construction Zone Speeding" fine="500"/>
+		<Citation name="Hospital Zone Speeding" fine="500"/>
+		<Citation name="Basic Speed Law Violation" fine="235"/>
+		<Citation name="Impeding Traffic (Too Slow)" fine="200"/>
+	</CitationGroup>
+
+	<!-- ===================== MOVING VIOLATIONS ===================== -->
+	<CitationGroup name="Moving Violations">
+		<Citation name="Running a Red Light" fine="500"/>
+		<Citation name="Running a Stop Sign" fine="350"/>
+		<Citation name="Failure to Yield" fine="300"/>
+		<Citation name="Failure to Yield - Emergency" fine="450"/>
+		<Citation name="Failure to Yield - Pedestrian" fine="350"/>
+		<Citation name="Failure to Stop" fine="300"/>
+		<Citation name="Failure to Signal" fine="240"/>
+		<Citation name="Improper Lane Change" fine="200"/>
+		<Citation name="Unsafe Lane Change" fine="250"/>
+		<Citation name="Improper Passing" fine="240"/>
+		<Citation name="Illegal U-Turn" fine="240"/>
+		<Citation name="Improper Turn" fine="240"/>
+		<Citation name="Crossing Center Divider" fine="240"/>
+		<Citation name="Following Too Closely" fine="300"/>
+		<Citation name="Careless Driving" fine="300"/>
+		<Citation name="Blocking an Intersection" fine="200"/>
+		<Citation name="Failure to Move Over" fine="450"/>
+		<Citation name="HOV Lane Violation" fine="490"/>
+		<Citation name="Texting While Driving" fine="500"/>
+		<Citation name="Handheld Phone Use" fine="400"/>
+		<Citation name="Distracted Driving" fine="350"/>
+		<Citation name="Seat Belt Violation" fine="160"/>
+		<Citation name="Child Restraint Violation" fine="490"/>
+		<Citation name="Open Container in Vehicle" fine="400"/>
+		<Citation name="Reckless Driving" fine="1000" arrestable="true"/>
+		<Citation name="Street Racing" fine="1000" arrestable="true"/>
+	</CitationGroup>
+
+	<!-- ===================== VEHICLE EQUIPMENT ===================== -->
+	<CitationGroup name="Vehicle Equipment">
+		<Citation name="Broken Headlight" fine="200"/>
+		<Citation name="Broken Tail Light" fine="200"/>
+		<Citation name="Broken Brake Light" fine="200"/>
+		<Citation name="No Headlights at Night" fine="150"/>
+		<Citation name="Cracked Windshield" fine="250"/>
+		<Citation name="Broken Windshield" fine="500"/>
+		<Citation name="Illegal Window Tint" fine="180"/>
+		<Citation name="Neon / Underglow Lighting" fine="450"/>
+		<Citation name="Modified / Loud Exhaust" fine="300"/>
+		<Citation name="Excessive Emissions" fine="250"/>
+		<Citation name="Bald / Unsafe Tires" fine="200"/>
+		<Citation name="Missing Mirror" fine="150"/>
+		<Citation name="Unsecured Load" fine="175"/>
+		<Citation name="No Front License Plate" fine="200"/>
+		<Citation name="Obstructed License Plate" fine="200"/>
+		<Citation name="Unroadworthy Vehicle" fine="1000"/>
+	</CitationGroup>
+
+	<!-- ===================== DOCUMENTS &amp; LICENSING ===================== -->
+	<CitationGroup name="Documents &amp; Licensing">
+		<Citation name="No License in Possession" fine="250"/>
+		<Citation name="Unregistered Vehicle" fine="280"/>
+		<Citation name="No Insurance" fine="900"/>
+		<Citation name="Expired Driver's License" fine="200"/>
+		<Citation name="Expired License (>30 Days)" fine="300"/>
+		<Citation name="Expired Registration" fine="250"/>
+		<Citation name="Expired Insurance" fine="250"/>
+		<Citation name="Expired Tags" fine="250"/>
+		<Citation name="Failure to Present License" fine="300"/>
+		<Citation name="Failure to Present Insurance" fine="300"/>
+		<Citation name="Failure to Present Registration" fine="255"/>
+		<Citation name="Failure to Present ID" fine="300"/>
+		<Citation name="Failure to Notify DMV" fine="150"/>
+	</CitationGroup>
+
+	<!-- ===================== PARKING ===================== -->
+	<CitationGroup name="Parking">
+		<Citation name="Expired Meter" fine="80"/>
+		<Citation name="No-Parking Zone" fine="200"/>
+		<Citation name="Double Parking" fine="100"/>
+		<Citation name="Blocking Traffic" fine="200"/>
+		<Citation name="Blocking a Driveway" fine="100"/>
+		<Citation name="Blocking a Crosswalk" fine="100"/>
+		<Citation name="Blocking a Fire Hydrant" fine="150"/>
+		<Citation name="Parked in Fire Lane" fine="150"/>
+		<Citation name="Parked in Loading Zone" fine="250"/>
+		<Citation name="Parked on Sidewalk" fine="90"/>
+		<Citation name="Parked Wrong Direction" fine="85"/>
+		<Citation name="Disabled Spot (No Placard)" fine="495"/>
+		<Citation name="Blocking Disabled Access" fine="495"/>
+		<Citation name="Blocking Sidewalk Ramp" fine="495"/>
+		<Citation name="Overnight Parking Violation" fine="120"/>
+		<Citation name="Abandoned Vehicle" fine="500"/>
+	</CitationGroup>
+
+	<!-- ===================== PUBLIC ORDER ===================== -->
+	<CitationGroup name="Public Order">
+		<Citation name="Jaywalking" fine="200"/>
+		<Citation name="Littering" fine="500"/>
+		<Citation name="Loitering" fine="100"/>
+		<Citation name="Loitering Near School" fine="500"/>
+		<Citation name="Disorderly Conduct" fine="500"/>
+		<Citation name="Disturbing the Peace" fine="400"/>
+		<Citation name="Excessive Noise" fine="250"/>
+		<Citation name="Noise Ordinance Violation" fine="250"/>
+		<Citation name="Public Urination" fine="500"/>
+		<Citation name="Open Container in Public" fine="300"/>
+		<Citation name="Smoking in Restricted Area" fine="150"/>
+		<Citation name="Aggressive Panhandling" fine="200"/>
+		<Citation name="Illegal Camping" fine="500"/>
+		<Citation name="Illegal Dumping" fine="750"/>
+		<Citation name="Illegal Fireworks" fine="800"/>
+		<Citation name="Graffiti (Minor)" fine="1000"/>
+		<Citation name="Trespassing (Minor)" fine="500"/>
+		<Citation name="Failure to Comply w/ Officer" fine="350"/>
+	</CitationGroup>
+
+	<!-- ===================== DRUG &amp; ALCOHOL ===================== -->
+	<CitationGroup name="Drug &amp; Alcohol">
+		<Citation name="Marijuana Use in Public" fine="500"/>
+		<Citation name="Poss. Marijuana (Small)" fine="300"/>
+		<Citation name="Minor in Poss. - Alcohol" fine="600"/>
+		<Citation name="Minor in Poss. - Tobacco" fine="400"/>
+		<Citation name="Underage Drinking" fine="800"/>
+		<Citation name="Furnishing Alcohol to Minor" fine="1000"/>
+	</CitationGroup>
+
+	<!-- ===================== WILDLIFE &amp; ENVIRONMENT ===================== -->
+	<CitationGroup name="Wildlife &amp; Environment">
+		<Citation name="Fishing Without License" fine="200"/>
+		<Citation name="Fishing - Expired License" fine="100"/>
+		<Citation name="Hunting Without License" fine="200"/>
+		<Citation name="Hunting - Expired License" fine="100"/>
+		<Citation name="Hunting Out of Season" fine="500"/>
+		<Citation name="Off-Leash Animal" fine="100"/>
+		<Citation name="Animal Cruelty (Minor)" fine="300"/>
+		<Citation name="Pollution Violation" fine="750"/>
+	</CitationGroup>
+
+	<!-- ===================== CURFEW &amp; PERMITS ===================== -->
+	<CitationGroup name="Curfew &amp; Permits">
+		<Citation name="Curfew Violation" fine="250"/>
+		<Citation name="Failure to Comply w/ Curfew" fine="500"/>
+		<Citation name="Operating Without a Permit" fine="1000"/>
+		<Citation name="Unlicensed Business" fine="1500"/>
+		<Citation name="Unlawful Sale of Alcohol" fine="2000"/>
+		<Citation name="Vending Without a Permit" fine="500"/>
+		<Citation name="Zoning Violation" fine="750"/>
+	</CitationGroup>
+
+</CompuLiteCitations>

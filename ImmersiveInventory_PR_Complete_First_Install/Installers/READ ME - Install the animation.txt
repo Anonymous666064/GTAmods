@@ -1,0 +1,22 @@
+ONE-TIME BODYCAM ANIMATION INSTALL (GTA V LEGACY)
+
+1. Close GTA V and RAGE Plugin Hook.
+2. Open OpenIV and select GTA V / Windows for your GTA installation.
+3. Tools > Package Installer. Select Bodycam Animation.oiv in this folder.
+4. Click Install, then choose the MODS FOLDER. Do this once.
+5. Ensure OpenIV.asi and the ASI loader are enabled in OpenIV's ASI Manager.
+6. Copy the main ZIP's Plugins folder into your GTA V folder and replace this mod's files. Keep Inventory.xml.
+7. Start GTA again. Use Axon Body 3 in your inventory; the original Kix animation runs for camera on and off.
+
+The OIV adds the unchanged kix_bodycam_01@kixfr.ycd to:
+mods/update/x64/dlcpacks/patchday4ng/dlc.rpf/x64/anim/ingame/clip_anim@.rpf
+The archive must already exist in the base game; OpenIV copies it into mods as needed. It adds one uniquely named animation and does not edit dlclist.xml.
+
+MANUAL ALTERNATIVE (if Package Installer is unavailable):
+In OpenIV, browse to update/x64/dlcpacks/patchday4ng/dlc.rpf/x64/anim/ingame/clip_anim@.rpf. Use Copy to mods folder if needed, enable Edit Mode, then drag kix_bodycam_01@kixfr.ycd from Plugins/ImmersiveInventory/animations into that archive. Restart GTA fully.
+
+A YCD copied only into Plugins/ImmersiveInventory/animations is a backup source and is not streamed by GTA. If the animation is unavailable, the recording toggle still works and a message explains which installer is needed; the old head/tie gesture is not substituted.
+
+Animation author: Kix / kix.fr
+https://www.lcpdfr.com/profile/675874-kix/
+The original file, dictionary name and clip name are preserved. OpenIV installation and the animation still require an in-game check on your character.

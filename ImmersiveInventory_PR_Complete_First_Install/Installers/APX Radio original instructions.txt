@@ -1,0 +1,38 @@
+ApxRadioUI v1.3.4
+By OwenAb
+
+REQUIREMENTS/DEPENDENCIES
+
+- Grand Theft Auto V Legacy
+- RAGE Plugin Hook
+- RAGENativeUI
+- LSPDFR
+
+INSTALLATION INSTRUCTIONS
+
+1. Copy the included "plugins" folder into your main GTA V folder.
+2. Keep ApxRadioUI.dll and the complete ApxRadio folder inside GTA V > Plugins > LSPDFR.
+3. Ensure you have RageNativeUI's newest version installed to prevent your game from bugging.
+4. Start GTA V through RAGEPluginHook and go on duty.
+
+DEFAULT KEYBOARD/MOUSE CONTROLS
+
+- F8: Open or close the in-game configuration menu.
+- Left Alt: Show the configured unit ID while held.
+- F9: Unlock or lock the cursor for radio controls.
+- Minus: Hide or show the radio.
+
+Keybinds need to be changed in the INI, the rest can be changed within the in-game menu.
+
+CREATORS NOTE
+
+Almost all of the buttons work on the radios (with the exception of the panic buttons) and have full functionality. The setup process is relatively easy and self explanatory. If your still confused, watch the tutorial located on the LSPDFR page by GAMING 4 LIFE. While the video may be a bit outdated, the new in-game menu should have made the process more simple. Thanks for downloading, hope you enjoy the plugin.
+
+==================================
+
+What's new in V1.3.4?
+
+- 4 new radio skins, two for handheld, and two for the car.
+- Minor bug fixes.
+
+I'll be adding LAPD's radio soon, as I'm sure most people who play LSPDFR larp that department. If you have suggestions for new radios, feel free to send them in via the comments or private messages.

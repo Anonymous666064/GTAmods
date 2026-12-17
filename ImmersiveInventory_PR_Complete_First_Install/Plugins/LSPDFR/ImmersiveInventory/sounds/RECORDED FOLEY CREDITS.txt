@@ -1,0 +1,15 @@
+Recorded/sample-based draw and stow cues, edited and mixed for ImmersiveInventory.
+All four source audio files are CC0, as listed in OpenSpades Free Assets credits:
+https://github.com/DeathByDenim/openspades-free-pak/blob/main/License/Credits-pak001-Free.md
+
+Rifle RaiseLocal: SpringySpringo, Gun reload sounds (recorded airsoft handling, not an actual firearm recording).
+https://opengameart.org/content/gun-reload-sounds
+Spade RaiseLocal: rubberduck, 100 CC0 metal and wood SFX (misc_04).
+https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Spade Miss: Iwan Gabovitch, Swish bamboo stick weapon swooshes (swosh-03).
+https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes
+SwitchLocal: LFA, Equipment Clicks III.
+https://opengameart.org/content/equipment-clicks-iii
+
+Edits: decoded to PCM, trimmed, fades, gain balancing and layered mixes. No oscillator/noise synthesis in these six cues. Rifle mechanisms and wood/metal handling foley are used as game draw/stow effects; these are not recordings of each specific GTA weapon being holstered.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,328 @@
+<!--
+    ============================================================
+      CompuLite — CHARGES (Misdemeanors + Felonies)
+      US-style Roleplay set (based on California Penal Code
+      + common federal statutes). Names kept SHORT to avoid
+      breaking the in-game CompuLite UI.
+
+      SEVERITY CONVENTION (CompuLite has no severity tag):
+        - MISDEMEANOR  -> uses min_months / max_months  (county jail, < 1 yr)
+        - FELONY       -> uses min_years  / max_years    (state prison)
+        - INFRACTIONS  -> live in Citations.xml (ticket only)
+
+      Acceptable attributes for each "Charge" tag:
+        - "name"             charge title (KEEP SHORT)
+        - "traffic"          true/false (enables license attributes)
+        - "can_be_warrant"   true/false (eligible as ped arrest warrant; default true)
+        - "susp_chance"      0-100 chance license suspended (traffic only)
+        - "min_susp"/"max_susp"  license suspension range in MONTHS (traffic only)
+        - "revoke_chance"    0-100 chance license revoked (traffic only)
+        - "fine"             max fine (dollars)        ] never use
+        - "fine_k"           max fine (thousands)      ] both together
+        - "probation_chance" 0-100 chance judge grants probation
+        - "min_months"/"max_months"  jail range        ] never use
+        - "min_years"/"max_years"    prison range       ] both together
+        - max_years can be "life"
+    ============================================================
+-->
+
+<CompuLiteCharges>
+
+	<!-- ===================== TRAFFIC CRIMES ===================== -->
+	<ChargeGroup name="Traffic Crimes">
+		<Charge name="Driving While Suspended" traffic="true" fine="1000" susp_chance="75" min_susp="6" max_susp="24" revoke_chance="30" probation_chance="80" min_months="1" max_months="6"/>
+		<Charge name="Driving While Revoked" traffic="true" fine="1500" susp_chance="0" revoke_chance="100" probation_chance="75" min_months="3" max_months="12"/>
+		<Charge name="Reckless Driving" traffic="true" fine="1000" susp_chance="50" min_susp="3" max_susp="12" revoke_chance="10" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Driving Wrong Way" can_be_warrant="false" traffic="true" fine="800" susp_chance="25" min_susp="2" max_susp="6" revoke_chance="5" probation_chance="80" min_months="1" max_months="3"/>
+		<Charge name="Hit &amp; Run" traffic="true" fine="1500" susp_chance="60" min_susp="6" max_susp="18" revoke_chance="15" probation_chance="70" min_months="3" max_months="12"/>
+		<Charge name="Hit &amp; Run w/ Injury" traffic="true" fine_k="10" susp_chance="100" min_susp="24" max_susp="48" revoke_chance="60" probation_chance="20" min_years="1" max_years="4"/>
+		<Charge name="Evading - Misdemeanor" traffic="true" fine="1000" susp_chance="60" min_susp="6" max_susp="12" revoke_chance="10" probation_chance="70" min_months="3" max_months="12"/>
+		<Charge name="Felony Evading" traffic="true" fine_k="10" susp_chance="100" min_susp="24" max_susp="60" revoke_chance="100" probation_chance="10" min_years="1" max_years="5"/>
+		<Charge name="Reckless Evading w/ Injury" traffic="true" fine_k="10" susp_chance="100" min_susp="36" max_susp="60" revoke_chance="100" probation_chance="5" min_years="3" max_years="7"/>
+		<Charge name="Street Racing" can_be_warrant="false" traffic="true" fine="2000" susp_chance="50" min_susp="6" max_susp="12" revoke_chance="10" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Exhibition of Speed" can_be_warrant="false" traffic="true" fine="1000" susp_chance="30" min_susp="3" max_susp="6" revoke_chance="5" probation_chance="80" min_months="1" max_months="3"/>
+		<Charge name="Joyriding (Unauth. Use)" traffic="true" fine="1500" susp_chance="40" min_susp="3" max_susp="12" revoke_chance="5" probation_chance="60" min_months="6" max_months="12"/>
+		<Charge name="Vehicular Assault" traffic="true" fine_k="10" susp_chance="100" min_susp="24" max_susp="60" revoke_chance="100" probation_chance="10" min_years="2" max_years="6"/>
+		<Charge name="Veh. Manslaughter" traffic="true" fine_k="10" susp_chance="100" min_susp="36" max_susp="60" revoke_chance="100" probation_chance="0" min_years="4" max_years="10"/>
+	</ChargeGroup>
+
+	<!-- ===================== DUI OFFENSES ===================== -->
+	<ChargeGroup name="DUI Offenses">
+		<Charge name="DUI - Alcohol" traffic="true" fine="2000" susp_chance="80" min_susp="6" max_susp="12" revoke_chance="20" probation_chance="80" min_months="1" max_months="6"/>
+		<Charge name="DUI - Drugs" traffic="true" fine="2000" susp_chance="80" min_susp="6" max_susp="12" revoke_chance="20" probation_chance="80" min_months="1" max_months="6"/>
+		<Charge name="DUI - Combined" traffic="true" fine="2000" susp_chance="85" min_susp="6" max_susp="18" revoke_chance="25" probation_chance="75" min_months="1" max_months="6"/>
+		<Charge name="DUI - 2nd Offense" traffic="true" fine_k="3" susp_chance="100" min_susp="18" max_susp="24" revoke_chance="40" probation_chance="60" min_months="3" max_months="12"/>
+		<Charge name="DUI - 3rd+ (Felony)" traffic="true" fine_k="5" susp_chance="100" min_susp="36" max_susp="60" revoke_chance="80" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="DUI w/ Injury" traffic="true" fine_k="5" susp_chance="100" min_susp="24" max_susp="48" revoke_chance="60" probation_chance="20" min_years="1" max_years="4"/>
+		<Charge name="DUI w/ Minor in Car" traffic="true" fine_k="3" susp_chance="100" min_susp="12" max_susp="24" revoke_chance="40" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="DUI Manslaughter" traffic="true" fine_k="10" susp_chance="100" min_susp="60" max_susp="60" revoke_chance="100" probation_chance="0" min_years="4" max_years="15"/>
+		<Charge name="Refusal of Chemical Test" traffic="true" fine="1500" susp_chance="100" min_susp="12" max_susp="24" revoke_chance="20" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Boating Under Influence" fine="2000" probation_chance="70" min_months="1" max_months="6"/>
+	</ChargeGroup>
+
+	<!-- ===================== ASSAULT &amp; BATTERY ===================== -->
+	<ChargeGroup name="Assault &amp; Battery">
+		<Charge name="Simple Assault" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Simple Battery" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Aggravated Assault" fine_k="5" probation_chance="20" min_years="1" max_years="4"/>
+		<Charge name="Aggravated Battery" fine_k="5" probation_chance="20" min_years="1" max_years="4"/>
+		<Charge name="Assault w/ Deadly Weapon" fine_k="10" probation_chance="10" min_years="2" max_years="6"/>
+		<Charge name="Assault w/ Firearm" fine_k="10" probation_chance="5" min_years="3" max_years="8"/>
+		<Charge name="Assault on Officer" fine_k="10" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Battery on Officer" fine_k="10" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Domestic Battery" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Domestic Violence (Felony)" fine_k="5" probation_chance="10" min_years="1" max_years="4"/>
+		<Charge name="Criminal Threats" fine_k="3" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Brandishing a Weapon" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Mayhem" fine_k="10" probation_chance="5" min_years="2" max_years="8"/>
+		<Charge name="Torture" fine_k="10" probation_chance="0" min_years="5" max_years="life"/>
+		<Charge name="Child Abuse" fine_k="10" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Elder Abuse" fine_k="10" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Hate Crime Enhancement" fine_k="10" probation_chance="5" min_years="1" max_years="4"/>
+	</ChargeGroup>
+
+	<!-- ===================== HOMICIDE ===================== -->
+	<ChargeGroup name="Homicide">
+		<Charge name="1st Degree Murder" fine_k="10" probation_chance="0" min_years="25" max_years="life"/>
+		<Charge name="2nd Degree Murder" fine_k="10" probation_chance="0" min_years="15" max_years="25"/>
+		<Charge name="Capital Murder" fine_k="10" probation_chance="0" min_years="life" max_years="life"/>
+		<Charge name="Murder of Officer" fine_k="10" probation_chance="0" min_years="life" max_years="life"/>
+		<Charge name="Felony Murder" fine_k="10" probation_chance="0" min_years="25" max_years="life"/>
+		<Charge name="Serial Murder" fine_k="10" probation_chance="0" min_years="life" max_years="life"/>
+		<Charge name="Attempted Murder" fine_k="10" probation_chance="0" min_years="7" max_years="20"/>
+		<Charge name="Attempted Murder - Officer" fine_k="10" probation_chance="0" min_years="15" max_years="40"/>
+		<Charge name="Voluntary Manslaughter" fine_k="10" probation_chance="5" min_years="3" max_years="11"/>
+		<Charge name="Involuntary Manslaughter" fine_k="5" probation_chance="10" min_years="2" max_years="4"/>
+		<Charge name="Solicitation of Murder" fine_k="10" probation_chance="0" min_years="6" max_years="9"/>
+	</ChargeGroup>
+
+	<!-- ===================== SEX CRIMES ===================== -->
+	<ChargeGroup name="Sex Crimes">
+		<Charge name="Indecent Exposure" fine="1000" probation_chance="40" min_months="1" max_months="6"/>
+		<Charge name="Lewd Conduct" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Solicitation of Prostitution" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Sexual Battery" fine_k="5" probation_chance="10" min_years="1" max_years="4"/>
+		<Charge name="Sexual Assault" fine_k="10" probation_chance="0" min_years="3" max_years="8"/>
+		<Charge name="Rape" fine_k="10" probation_chance="0" min_years="8" max_years="25"/>
+		<Charge name="Attempted Rape" fine_k="10" probation_chance="0" min_years="3" max_years="8"/>
+		<Charge name="Pimping &amp; Pandering" fine_k="10" probation_chance="0" min_years="3" max_years="8"/>
+	</ChargeGroup>
+
+	<!-- ===================== KIDNAP &amp; ENDANGERMENT ===================== -->
+	<ChargeGroup name="Kidnap &amp; Endangerment">
+		<Charge name="False Imprisonment" fine="2000" probation_chance="30" min_months="6" max_months="12"/>
+		<Charge name="Kidnapping" fine_k="10" probation_chance="0" min_years="3" max_years="8"/>
+		<Charge name="Aggravated Kidnapping" fine_k="10" probation_chance="0" min_years="5" max_years="life"/>
+		<Charge name="Attempted Kidnapping" fine_k="5" probation_chance="0" min_years="1" max_years="5"/>
+		<Charge name="Child Endangerment" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Reckless Endangerment" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Human Trafficking" fine_k="50" probation_chance="0" min_years="8" max_years="life"/>
+	</ChargeGroup>
+
+	<!-- ===================== ROBBERY &amp; CARJACKING ===================== -->
+	<ChargeGroup name="Robbery &amp; Carjacking">
+		<Charge name="Robbery" fine_k="5" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Armed Robbery" fine_k="10" probation_chance="0" min_years="3" max_years="9"/>
+		<Charge name="Strong-Arm Robbery" fine_k="5" probation_chance="0" min_years="2" max_years="5"/>
+		<Charge name="Carjacking" fine_k="10" probation_chance="0" min_years="3" max_years="9"/>
+		<Charge name="Armed Carjacking" fine_k="10" probation_chance="0" min_years="5" max_years="12"/>
+		<Charge name="Home Invasion" fine_k="10" probation_chance="0" min_years="5" max_years="15"/>
+		<Charge name="Extortion" fine_k="10" probation_chance="0" min_years="2" max_years="6"/>
+	</ChargeGroup>
+
+	<!-- ===================== THEFT &amp; LARCENY ===================== -->
+	<ChargeGroup name="Theft &amp; Larceny">
+		<Charge name="Petty Theft" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Shoplifting" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Grand Theft" fine_k="10" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Grand Theft Auto" fine_k="10" probation_chance="10" min_years="2" max_years="5"/>
+		<Charge name="Grand Theft Firearm" fine_k="10" probation_chance="5" min_years="2" max_years="5"/>
+		<Charge name="Organized Retail Theft" fine_k="10" probation_chance="10" min_years="1" max_years="3"/>
+		<Charge name="Looting" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Mail Theft" fine_k="5" probation_chance="20" min_years="1" max_years="5"/>
+		<Charge name="Receiving Stolen Property" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. of Stolen Vehicle" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. of Stolen Property" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+	</ChargeGroup>
+
+	<!-- ===================== BURGLARY &amp; TRESPASS ===================== -->
+	<ChargeGroup name="Burglary &amp; Trespass">
+		<Charge name="Burglary 1st (Residence)" fine_k="10" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Burglary 2nd (Commercial)" fine_k="10" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Auto Burglary" fine="2000" probation_chance="30" min_months="6" max_months="12"/>
+		<Charge name="Breaking &amp; Entering" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Trespassing" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Poss. of Burglary Tools" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Vehicle Tampering" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+	</ChargeGroup>
+
+	<!-- ===================== PROPERTY &amp; ARSON ===================== -->
+	<ChargeGroup name="Property &amp; Arson">
+		<Charge name="Vandalism" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Felony Vandalism" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Criminal Mischief" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Destruction of Property" fine="1500" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Destruction of Public Prop." fine="1500" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Arson" fine_k="10" probation_chance="5" min_years="3" max_years="8"/>
+		<Charge name="Aggravated Arson" fine_k="50" probation_chance="0" min_years="10" max_years="life"/>
+		<Charge name="Arson of Dwelling" fine_k="10" probation_chance="0" min_years="5" max_years="9"/>
+	</ChargeGroup>
+
+	<!-- ===================== NARCOTICS - POSSESSION ===================== -->
+	<ChargeGroup name="Narcotics - Possession">
+		<Charge name="Poss. - Marijuana (Over Limit)" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Poss. - Rx Pills" fine="2000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Poss. - Steroids" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Poss. - Paraphernalia" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Under Influence of Ctrl Sub" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Poss. - Cocaine" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - Crack Cocaine" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - Heroin" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - Meth" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - Fentanyl" fine_k="5" probation_chance="20" min_years="1" max_years="4"/>
+		<Charge name="Poss. - MDMA/Ecstasy" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - LSD" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - Ketamine" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. - PCP" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Poss. w/ Intent (PWID)" fine_k="10" probation_chance="5" min_years="2" max_years="6"/>
+	</ChargeGroup>
+
+	<!-- ===================== NARCOTICS - SALES &amp; TRAFFICKING ===================== -->
+	<ChargeGroup name="Narcotics - Sales &amp; Trafficking">
+		<Charge name="Sale of Narcotics" fine_k="10" probation_chance="5" min_years="3" max_years="9"/>
+		<Charge name="Sale to a Minor" fine_k="25" probation_chance="0" min_years="5" max_years="12"/>
+		<Charge name="Cultivation of Marijuana" fine_k="10" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Trafficking - Cocaine" fine_k="50" probation_chance="0" min_years="5" max_years="25"/>
+		<Charge name="Trafficking - Heroin" fine_k="50" probation_chance="0" min_years="5" max_years="25"/>
+		<Charge name="Trafficking - Meth" fine_k="50" probation_chance="0" min_years="5" max_years="25"/>
+		<Charge name="Trafficking - Fentanyl" fine_k="50" probation_chance="0" min_years="10" max_years="life"/>
+		<Charge name="Importing Narcotics" fine_k="50" probation_chance="0" min_years="5" max_years="20"/>
+		<Charge name="Drug Manufacturing" fine_k="25" probation_chance="0" min_years="5" max_years="20"/>
+		<Charge name="Operating a Drug Lab" fine_k="25" probation_chance="0" min_years="5" max_years="15"/>
+		<Charge name="Operating a Drug House" fine_k="25" probation_chance="0" min_years="3" max_years="15"/>
+		<Charge name="Criminal Drug Enterprise" fine_k="50" probation_chance="0" min_years="20" max_years="life"/>
+	</ChargeGroup>
+
+	<!-- ===================== WEAPONS OFFENSES ===================== -->
+	<ChargeGroup name="Weapons Offenses">
+		<Charge name="CCW Without Permit" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Carrying Loaded Firearm" fine="1500" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Illegal Poss. - Handgun" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Illegal Poss. - Rifle" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Illegal Poss. - Shotgun" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Unregistered Firearm" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Defaced Serial Number" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Large-Capacity Magazine" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Firearm Poss. by Felon" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Assault Weapon Poss." fine_k="10" probation_chance="10" min_years="1" max_years="3"/>
+		<Charge name="Poss. - .50 Cal Rifle" fine_k="10" probation_chance="10" min_years="1" max_years="3"/>
+		<Charge name="Short-Barreled Rifle (SBR)" fine_k="10" probation_chance="10" min_years="1" max_years="5"/>
+		<Charge name="Machine Gun Poss." fine_k="25" probation_chance="0" min_years="3" max_years="10"/>
+		<Charge name="Auto Sear / Switch" fine_k="25" probation_chance="0" min_years="3" max_years="10"/>
+		<Charge name="Suppressor Poss." fine_k="5" probation_chance="10" min_years="1" max_years="5"/>
+		<Charge name="Negligent Discharge" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Discharge in City Limits" fine_k="3" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Drive-By Shooting" fine_k="10" probation_chance="0" min_years="5" max_years="15"/>
+		<Charge name="Firearm in Felony" fine_k="10" probation_chance="0" min_years="3" max_years="10"/>
+		<Charge name="Straw Purchase" fine_k="10" probation_chance="10" min_years="2" max_years="10"/>
+		<Charge name="Ghost Gun Manufacturing" fine_k="10" probation_chance="5" min_years="2" max_years="8"/>
+		<Charge name="Weapons Trafficking" fine_k="50" probation_chance="0" min_years="10" max_years="25"/>
+		<Charge name="Poss. of Explosives" fine_k="25" probation_chance="0" min_years="5" max_years="20"/>
+		<Charge name="Poss. of Destructive Device" fine_k="25" probation_chance="0" min_years="5" max_years="20"/>
+		<Charge name="Felon in Poss. of Ammo" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Firearm in School Zone" fine_k="5" probation_chance="10" min_years="1" max_years="3"/>
+		<Charge name="Body Armor by Felon" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Illegal Switchblade/Knife" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+	</ChargeGroup>
+
+	<!-- ===================== FINANCIAL &amp; CYBER CRIMES ===================== -->
+	<ChargeGroup name="Financial &amp; Cyber Crimes">
+		<Charge name="Fraud (Misdemeanor)" fine="2000" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Check Fraud" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Credit Card Fraud" fine_k="10" probation_chance="20" min_years="1" max_years="5"/>
+		<Charge name="Bank Fraud" fine_k="50" probation_chance="10" min_years="2" max_years="10"/>
+		<Charge name="Wire Fraud" fine_k="50" probation_chance="10" min_years="2" max_years="20"/>
+		<Charge name="Mail Fraud" fine_k="25" probation_chance="10" min_years="2" max_years="20"/>
+		<Charge name="Insurance Fraud" fine_k="10" probation_chance="20" min_years="1" max_years="5"/>
+		<Charge name="Securities Fraud" fine_k="50" probation_chance="10" min_years="2" max_years="20"/>
+		<Charge name="Tax Evasion" fine_k="25" probation_chance="10" min_years="1" max_years="5"/>
+		<Charge name="Money Laundering" fine_k="50" probation_chance="0" min_years="3" max_years="20"/>
+		<Charge name="Embezzlement" fine_k="25" probation_chance="10" min_years="1" max_years="10"/>
+		<Charge name="Identity Theft" fine_k="10" probation_chance="20" min_years="2" max_years="7"/>
+		<Charge name="Bribery of Official" fine_k="25" probation_chance="0" min_years="2" max_years="10"/>
+		<Charge name="Unauthorized Computer Access" fine="2000" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Computer Hacking" fine_k="10" probation_chance="20" min_years="1" max_years="5"/>
+		<Charge name="Ransomware Attack" fine_k="50" probation_chance="0" min_years="3" max_years="15"/>
+		<Charge name="Phishing Scheme" fine_k="10" probation_chance="20" min_years="1" max_years="5"/>
+		<Charge name="Data Theft / Breach" fine_k="25" probation_chance="10" min_years="2" max_years="8"/>
+		<Charge name="Swatting" fine_k="10" probation_chance="10" min_years="1" max_years="4"/>
+		<Charge name="Cyberstalking" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+	</ChargeGroup>
+
+	<!-- ===================== FORGERY &amp; FALSE DOCUMENTS ===================== -->
+	<ChargeGroup name="Forgery &amp; False Documents">
+		<Charge name="Poss. of Fake/Stolen ID" fine="2000" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Forged Driver's License" fine="2000" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Fake Disabled Placard" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="Forged Concealed Carry Permit" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Display of False Plates" fine="1500" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Forged/Altered Plate" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Poss. of Counterfeit Goods" fine="2000" probation_chance="50" min_months="6" max_months="12"/>
+		<Charge name="Forgery (General)" fine_k="5" probation_chance="30" min_years="1" max_years="3"/>
+		<Charge name="Forged Gov't Document" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Counterfeit Gov't Seal" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="False Personation" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Counterfeit Currency" fine_k="25" probation_chance="10" min_years="2" max_years="10"/>
+	</ChargeGroup>
+
+	<!-- ===================== PUBLIC ORDER &amp; OBSTRUCTION ===================== -->
+	<ChargeGroup name="Public Order &amp; Obstruction">
+		<Charge name="Disorderly Conduct" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Disturbing the Peace" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Public Intoxication" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Resisting Arrest" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Resisting w/ Violence" fine_k="3" probation_chance="10" min_years="1" max_years="3"/>
+		<Charge name="Evading on Foot" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Obstruction of Justice" fine="1500" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Obstructing an Officer" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="False Info to Officer" fine="1000" probation_chance="60" min_months="1" max_months="6"/>
+		<Charge name="False Police Report" fine="1000" probation_chance="50" min_months="1" max_months="6"/>
+		<Charge name="Impersonating an Officer" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Tampering w/ Evidence" fine="2000" probation_chance="30" min_months="6" max_months="12"/>
+		<Charge name="Planting Evidence" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Perjury" fine_k="5" probation_chance="20" min_years="1" max_years="4"/>
+		<Charge name="Witness Intimidation" fine_k="5" probation_chance="5" min_years="1" max_years="4"/>
+		<Charge name="Witness Tampering" fine_k="5" probation_chance="5" min_years="2" max_years="6"/>
+		<Charge name="Failure to Disperse" can_be_warrant="false" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Unlawful Assembly" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Inciting a Riot" fine_k="10" probation_chance="10" min_years="1" max_years="5"/>
+		<Charge name="Rioting" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Violation of Probation" can_be_warrant="false" fine="1000" probation_chance="40" min_months="1" max_months="6"/>
+		<Charge name="Violation of Restraining Order" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Failure to Appear (FTA)" can_be_warrant="false" fine_k="3" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Escape from Custody" fine_k="5" probation_chance="10" min_years="1" max_years="5"/>
+		<Charge name="Harboring a Fugitive" fine_k="5" probation_chance="20" min_years="1" max_years="3"/>
+		<Charge name="Accessory After the Fact" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Abuse of 911" fine="1000" probation_chance="70" min_months="1" max_months="6"/>
+		<Charge name="Animal Cruelty" fine="2000" probation_chance="40" min_months="6" max_months="12"/>
+		<Charge name="Outstanding Warrant" can_be_warrant="false" fine_k="3" probation_chance="10" min_years="1" max_years="5"/>
+	</ChargeGroup>
+
+	<!-- ===================== ORGANIZED CRIME &amp; TERRORISM ===================== -->
+	<ChargeGroup name="Organized Crime &amp; Terrorism">
+		<Charge name="Conspiracy (Felony)" fine_k="25" probation_chance="0" min_years="3" max_years="25"/>
+		<Charge name="Conspiracy to Murder" fine_k="10" probation_chance="0" min_years="25" max_years="life"/>
+		<Charge name="Criminal Enterprise (RICO)" fine_k="50" probation_chance="0" min_years="20" max_years="life"/>
+		<Charge name="Racketeering" fine_k="50" probation_chance="0" min_years="5" max_years="25"/>
+		<Charge name="Gang Participation" fine_k="5" probation_chance="10" min_years="1" max_years="3"/>
+		<Charge name="Gang-Related Conspiracy" fine_k="10" probation_chance="0" min_years="5" max_years="20"/>
+		<Charge name="Gang-Related Murder" fine_k="10" probation_chance="0" min_years="25" max_years="life"/>
+		<Charge name="Illegal Gambling Operation" fine_k="25" probation_chance="10" min_years="1" max_years="10"/>
+		<Charge name="Smuggling Persons" fine_k="25" probation_chance="0" min_years="3" max_years="15"/>
+		<Charge name="Terror Threats" fine_k="10" probation_chance="0" min_years="3" max_years="10"/>
+		<Charge name="Domestic Terrorism" fine_k="50" probation_chance="0" min_years="20" max_years="life"/>
+		<Charge name="Terrorism" fine_k="50" probation_chance="0" min_years="25" max_years="life"/>
+		<Charge name="Use of Explosive Device" fine_k="50" probation_chance="0" min_years="20" max_years="life"/>
+	</ChargeGroup>
+
+</CompuLiteCharges>

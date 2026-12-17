@@ -1,0 +1,12 @@
+DLSv2 - Dynamic Lighting System v2
+Made by TheMaybeast and PNWParksFan
+
+CREDITS
+
+- PWNParksFan [ https://parksmods.com/donate/ ], w.. [ w/#7263 ] and Tuco [ Tuco#2173 ] for helping imensily in the development process.
+- cp702 [ https://www.lcpdfr.com/profile/2504-cp702/ ] for developing the amazing SirenSetting Limit Adjuster which will enable plenty of
+  different carcols for numerous vehicles in GTA V.
+- AlexanderLB for designing a siren controller that inspired the one used in DLS.
+- My Awesome Patreons as of this release
+     * PNWParksFan
+     * William D.

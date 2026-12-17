@@ -1,0 +1,64 @@
+﻿RollCall MDT 0.14.29 Lite - Hotfix 1
+====================================
+
+- What you type on a traffic stop (vehicle, color, reason, notes) no longer disappears.
+- The vehicle page shows the vehicle again instead of code text.
+- Person lookup now searches people in the game too, not just saved records.
+- Fixed a startup error with the SAIC callouts.
+- The speed radar goes quiet by itself during a traffic stop and comes back after.
+
+
+RollCall MDT 0.14.29 Lite
+=========================
+
+A smoother patrol from sign-on to the end of the shift. This update brings together the fixes since 0.14.27 Lite, including the recent hotfixes.
+
+SENTINEL CAD: READY WHEN YOU ARE
+* Sign on without going straight 10-8. Your existing status stays in place, or you start 10-7 until you are ready to take calls.
+* Clear a call and it closes correctly; traffic-stop calls close when the pullover ends. Pending calls continue through the shift.
+* Callout blips now match their actual location. The network-degraded banner no longer takes over the screen, and being on foot no longer drops your signal.
+* After a crash, the MDT restores your sign-on. Tabs scroll instead of overlapping, and person and vehicle records have more room for dates and status.
+* A blank licence status now says UNKNOWN. Plate seizure is offered only when a real return gives a reason, rather than on an unknown return.
+
+* CAD home starts with "what now": your stop or call and its next steps as buttons. One strip across the top holds unit, menus, quick search, status, notifications and panic, with one alert line ("+N more").
+* Shift briefing on CAD home and shift handoff notes for the next shift. 911 call readback replays the caller's account.
+* The Selected panel clears when the call closes. Central Real-Life Traffic vehicle pictures now show.
+
+CHARGES AND PAPERWORK
+* Clicking an issued citation or booked arrest opens the filed record (status stamp, summary, signature). Corrections go through "Request a correction" with a reason.
+* One San Andreas list puts 1,332 charges and 1,070 citations into their usual groups. You can add your own in data\custom-charges.xml and data\custom-citations.xml.
+* An arrest made while you are on scene keeps your On Scene status.
+
+OUT ON PATROL
+* Updated ID and search screens bring cleaner text, animated search pictures and a picture of the document in your hand.
+* Tablet mode: on foot and on duty, hold Left Ctrl and press the MDT key to open the MDT anywhere.
+* Drivers on stops have moods and some play music. New officer ID animations, observations and keyboard click sounds.
+* The ID hand-over now plays once. Fixed flicker when requesting documents and a blinking document menu.
+* Move HUD works for every overlay. The classic speed radar stays in Lite, with radar sound fixes.
+* Optional: set [Callouts] BlockBuiltIn=true to keep LSPDFR's built-in callouts off the CAD. It is off by default.
+
+LATEST FIXES
+* Recently stopped plates stay in Recent Plates after the stop ends, so you no longer have to type them in.
+* On a warning you can now remove the violation you picked, and picking one from the list works reliably.
+* The CAD has a cleaner gray look in place of the blue tint.
+* The speed radar now ignores emergency vehicles, wrecked cars, cars on a different level, crossing traffic and cars you can't see.
+* ID hand-over: only one ID card shows (Policing Redefined's own card is hidden). You read it, then put it in your pocket.
+* Windows Update shows the Windows 11 progress ring while it checks.
+* Your unit status only changes when you change it. Signing on starts you 10-7, and going on duty, traffic stops, booking, reports and arriving at a call no longer change it for you.
+* The minimize, maximize and close buttons sit in their own row at the top of every app, always in the same place, and never cover the app.
+* Touch lock is gone. It could leave the screen ignoring left clicks.
+* The CAD only shows the tools included in Lite.
+* A clean desktop: This PC, Network, Recycle Bin, Sentinel CAD and the RollCall MDT Discord. Your other apps are in Start and on the taskbar, and you can still pin any app to the desktop.
+
+COMMUNITY PAPERWORK (READ ONLY)
+* See citations, warnings, arrests and reports other players have shared, with no sign-in needed.
+* Click an officer's name to see everything they've shared.
+* A driver you stop is sometimes someone another player already wrote up, and their paperwork shows on the person's record.
+
+SMOOTHER AND SMALLER
+* Reduced typing and click lag in the window MDT, including during longer patrols.
+* Removed unused artwork to reduce the download, and fixed the CAD notification count covering its label.
+
+INSTALLING
+Install over your previous version and choose Replace / Overwrite All. Your records and settings are kept.
+

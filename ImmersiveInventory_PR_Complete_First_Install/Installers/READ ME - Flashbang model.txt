@@ -1,0 +1,10 @@
+FLASHBANG MODEL - COMPLETE PACKAGE
+Close GTA and RagePluginHook. Drag INSTALL Flashbang Add-on Prop.oiv into OpenIV and choose MODS. Restart GTA after copying the complete Plugins folder from this download to your GTA root. The DLL belongs under Plugins/LSPDFR.
+
+Use the flashbang from your inventory/quick slot. Hold aim (right mouse / LT-L2), then attack (left mouse / RT-R2) to throw. Release attack once after leaving the inventory. X / controller B cancels before release.
+
+This update provides the supplied artwork as prop_flashbang AND in the existing w_ex_grenadesmoke model slot. The inventory uses that visual-only compatibility slot if the standalone name is unavailable. Ordinary smoke grenades share the new appearance while this DLC is enabled, but our flashbang never grants or launches a native gas weapon. Without this OIV the compatibility path may show the game's original grenade shape. Inventory quantity is consumed only on a saved throw.
+
+REMOVE Flashbang Add-on Prop.oiv removes our DLC and registration, restoring the model appearance that was active before this overlay. It does not restore any older direct smoke-grenade replacement inside another archive. Such an older replacement has its own separate restoration installer.
+
+OpenIV.asi and ASI Loader are needed for mods-folder DLC loading. Offline validated for GTA V Legacy; in-game testing is still required.

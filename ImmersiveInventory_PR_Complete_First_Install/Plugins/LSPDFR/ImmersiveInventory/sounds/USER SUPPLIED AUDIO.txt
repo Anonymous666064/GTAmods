@@ -1,0 +1,3 @@
+holster_pistol50.wav and unholster_pistol50.wav were supplied by the user from their installed HolsterSounds audio folder and copied unchanged for their personal build. These are not original Immersive Inventory recordings. Other audio remains unchanged.
+
+exhaustion_breath.wav uses the user's Heavy breathing.wav recording for their personal build. Excerpt: source seconds 6.0-8.9, 25 ms edge fades, balanced gain; 48 kHz stereo PCM retained. No synthesized breathing is mixed into this cue. The original Downloads recording is unchanged. This replaces the earlier procedural breath asset.

@@ -1,0 +1,22 @@
+Copyright (c) 2026 Brygoaty. All rights reserved.
+
+SAPS OS (formerly PatrolOS), including its source code, compiled binaries, MDT interface,
+graphics, branding, and documentation, is the exclusive property of the
+copyright holder.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+reupload, sublicense, sell, or create derivative works from this software,
+in whole or in part, without prior written permission from the copyright
+holder.
+
+Viewing this repository does not grant any license to use its contents.
+
+Third-party libraries, frameworks, and game assets referenced by this
+project remain the property of their respective owners and are subject
+to their own licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+For permission requests, contact Brygoaty on the SAPS OS Discord: https://discord.gg/8YDG85GMkx

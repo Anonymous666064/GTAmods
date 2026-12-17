@@ -1,0 +1,28 @@
+﻿Immersive Inventory 0.9.9 - performance scope
+
+Food stores, their markers, shop inventory and consumption paths are removed. Food textures are no longer shipped. Optional sidearm holsters return before native ped probes when unconfigured. The left-hand taser presentation and the cash/payroll loops are removed. Inventory slot filtering and carried weight are sampled once per player-grid draw, instead of once per cell/label. UI measurements and textures stay cached.
+
+Bodycam budget: at most 1,200 frame builds per 3,600 updates. Popup budget: at most 30 builds per 150 updates. Exact results are in VALIDATION.json. Earlier uncached baseline built 3,600 and 150 respectively. HUD animation is prepared at a bounded rate; raw rendering replays immutable commands only.
+
+These checks use the production UI with a simulated SDK. Stopwatch values depend on file caches and machine load; they do not measure live GTA FPS. No GTA graphics or population settings are changed. Weapon handling, medical timing, evidence, controller input and atomic saves remain active.
+
+Weapon discovery reads installed metadata only at startup/manual refresh. Nexus rank polling is limited to two seconds and only reparses changed files. Flashbang target scans run at detonation, with at most eight queued cover tests processed per tick. Ground-item expiry is checked once a second and persists UTC age.
+
+Clothing menus, clothing/gear/food icon capture and their setup settings remain removed. Weapon/attachment PNG generation remains available on request; it is not a background gameplay task.
+
+Pending sling requests are reused while streaming and released on timeout, equip, vehicle entry or unload. Lifecycle test doubles cover all these release paths.
+
+0.9.9: at most two station staff, sampled every 500ms within 50m of their placed locations, and one physician only during bed recovery. Streaming is asynchronous, bounded to three seconds with a 30-second failure backoff. Unload, pause, medical admission, range exit and locker relocation release owned actors/models. NPCAI observation only parses relevant transcription/turn packets while station staff are present. A bounded queue carries requests to the game fiber; background code never queries native entities.
+
+Storage category views map back to existing saved slots, and ALL views allocate only visible pages rather than the full 5,000-slot locker capacity. Long-weapon sling refresh is also forced on equip/stow for accurate draw timing. Locker MP placement checks run only with the existing 500ms staff sampling.
+
+0.9.49 PERFORMANCE PASS
+- Bodycam text/layout updates once per displayed second; red recording dot retains its 20 Hz animation and full raw-frame replay.
+- Per-poll keyboard state caching prevents repeated OS key reads; modifier/chord semantics retained.
+- Reuses per-bag slot-normalization scratch sets instead of allocating a set on each pass.
+- Normal UI frames no longer retain duplicate text-content metadata used only by rasterized dispatch cards.
+- Inactive optics skips timestamp formatting and resolution-key construction.
+- Ordinary item names bypass regex cleanup unless they contain GTA formatting markers.
+- Removed the unused capture-HUD local clock value.
+No active gameplay features removed. No artificial frame cap or slower input polling added.
+Offline before/after workload counts are included in the validation report. These are not in-game FPS measurements.

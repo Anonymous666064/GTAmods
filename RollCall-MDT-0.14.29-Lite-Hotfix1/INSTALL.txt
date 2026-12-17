@@ -1,0 +1,55 @@
+﻿RollCall MDT Lite 0.14.29: install
+-----------------------------------------------------------------------------
+
+1. Make sure RAGE Plugin Hook + LSPDFR are installed and working.
+   Close GTA V and RAGE Plugin Hook before copying the files.
+
+2. Open the "Files" folder in this zip and copy EVERYTHING in it into your
+   GTA V folder (the one with GTA5.exe), merging folders. Say Yes to replace.
+   Your saved records and settings are kept: do NOT delete the
+   plugins\LSPDFR\SAPSOS folder to update.
+
+   You should end up with:
+       GTA V\plugins\LSPDFR\RollCallMDT.dll
+       GTA V\plugins\LSPDFR\SAPSOS.ini                      (settings)
+       GTA V\plugins\LSPDFR\SAPSOS.custom.example.ini       (see "Your own settings")
+       GTA V\plugins\LSPDFR\Microsoft.Web.WebView2.*.dll
+       GTA V\plugins\LSPDFR\SAPSOS\MDT.pak                  (the MDT screen)
+       GTA V\plugins\LSPDFR\SAPSOS\lib\                     (WebView2 loader, in-game renderer, public API)
+
+   Nothing goes in the GTA V main folder. No machine code, license, account or
+   activation is needed.
+
+3. The MDT screen is packed as plugins\LSPDFR\SAPSOS\MDT.pak. Leave it zipped:
+   on the first start RollCall MDT unpacks its pictures and sounds to
+   plugins\LSPDFR\SAPSOS\MDT\assets by itself.
+
+   The Microsoft Edge WebView2 Runtime must be installed (it is on most PCs).
+
+4. Launch GTA V through RAGE Plugin Hook and go on duty in LSPDFR.
+
+5. Sit in a police vehicle and press Q to open the MDT. First boot takes a
+   few seconds. Open Sentinel CAD from the desktop and press START SHIFT.
+   Settings are in the MDT: Settings > RollCall MDT, keys in Settings > Keybinds.
+
+   GTA Fullscreen and Borderless Windowed both work. In Fullscreen the MDT is
+   drawn inside the game; in Borderless it is a window over the game.
+
+Optional mods that add more (install them separately; RollCall MDT never reads
+or changes their files):
+   - Policing Redefined or StopThePed  (IDs, pat-downs, arrests)
+   - CommonDataFramework               (ped and vehicle data)
+
+YOUR OWN SETTINGS (keep them across updates)
+   In plugins\LSPDFR rename SAPSOS.custom.example.ini to SAPSOS.custom.ini and
+   put only the lines you change there. Updates never overwrite it.
+
+MDT LAGGY OR ACTING STRANGE AFTER UPDATING?
+   In the MDT: Settings > System > Recovery > Full clean start > Wipe and
+   restart. Or close GTA and delete %LOCALAPPDATA%\PatrolOS\WebView2.
+   Either way resets the MDT's accounts and look; records saved by the plugin
+   are kept.
+
+Need help? Discord: https://discord.gg/8YDG85GMkx
+RollCall MDT Lite by Brygoaty.
+
